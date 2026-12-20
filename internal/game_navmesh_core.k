@@ -1,4 +1,4 @@
-namespace core;
+namespace game_navmesh_core;
 
 import std;
 
