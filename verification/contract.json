@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 导航网格可行走多边形定位器，遍历凸区域列表并结合区域通行掩码返回包含查询点的多边形编号。",
+  "domain": "查询点坐标(区0/区1/区外)与通行掩码共 24 组导航网格验证。",
+  "mutant": [
+    "        if ((walkable_mask >> i) & 1) == 1 && core::in_poly_box(px, py, i) {",
+    "        if core::in_poly_box(px, py, i) {"
+  ]
+}
