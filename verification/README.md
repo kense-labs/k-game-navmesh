@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `38846002eb450c35a79c09ede7590e616f06f61b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `462914d372e454859a08af7343c8c8226e86fab8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K 导航网格可行走多边形定位器，遍历凸区域列表并结合区域通行掩码返回包含查询点的多边形编号。
 - [独立判据及枚举](model.k) 生成 12 个观察值，期望为真的有 3 个，为假的有 9 个。
 - 输入边界为查询点坐标(区0/区1/区外)与通行掩码共 24 组导航网格验证。
-- 契约文件 SHA-256 为 `b9f421a311d3be0bae3db2d4f0e44d8a26d3d8c93b17b0a86c7d35849df5633d`。
+- 契约文件 SHA-256 为 `152973e25d657887da01a13c3146f4f531e3607c3da7f4c520c5c0ebfacfac97`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if ((walkable_mask >> i) & 1) == 1 && core::in_poly_box(px, py, i) {` 改为 `        if core::in_poly_box(px, py, i) {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if ((walkable_mask >> i) & 1) == 1 && game_navmesh_core::in_poly_box(px, py, i) {` 改为 `        if game_navmesh_core::in_poly_box(px, py, i) {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
